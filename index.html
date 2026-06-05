@@ -1,0 +1,1140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mike Crowell — Brand Builder</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,75..125,400..900;1,75..125,400..900&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+
+/* ============================================================
+   DESIGN TOKENS
+   ============================================================ */
+:root {
+  --paper:  #F4F1E9;
+  --paper-2:#EAE5D9;
+  --ink:    #15130E;
+  --ink-2:  #46423A;
+  --muted:  #8C867A;
+  --accent: #E8431E;
+  --line:   #15130E;
+  --sans:   "Archivo", system-ui, sans-serif;
+  --mono:   "Space Mono", ui-monospace, monospace;
+  --gut:    clamp(20px, 4vw, 64px);
+}
+
+/* ============================================================
+   BASE
+   ============================================================ */
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  margin: 0;
+  overflow-x: hidden;
+}
+::selection { background: var(--accent); color: var(--paper); }
+a { color: inherit; text-decoration: none; }
+img { max-width: 100%; height: auto; display: block; }
+p, h1, h2, h3, h4 { margin: 0; }
+
+/* ============================================================
+   HELPERS
+   ============================================================ */
+.mono {
+  font-family: var(--mono);
+  font-size: 12px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+.wrap {
+  padding-inline: var(--gut);
+  max-width: 1680px;
+  margin-inline: auto;
+  width: 100%;
+}
+.rule { height: 1px; background: var(--line); width: 100%; }
+.accent { color: var(--accent); }
+.sec-head {
+  display: flex;
+  align-items: baseline;
+  gap: 18px;
+  margin-top: 20px;
+  font-family: var(--mono);
+  font-size: 12px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+.sec-head .tag { color: var(--accent); }
+.sec-head .ttl { color: var(--ink-2); }
+
+/* ============================================================
+   SCROLL REVEAL
+   ============================================================ */
+.rv {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity .9s cubic-bezier(.16,1,.3,1),
+              transform .9s cubic-bezier(.16,1,.3,1);
+}
+.rv.in { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) {
+  .rv { opacity: 1 !important; transform: none !important; }
+}
+
+/* ============================================================
+   TOPBAR
+   ============================================================ */
+.topbar {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 50;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 18px var(--gut);
+  mix-blend-mode: difference;
+  color: #fff;
+}
+.topbar .brand {
+  font-family: var(--mono);
+  font-size: 13px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+.topbar nav { display: flex; gap: clamp(14px, 2vw, 40px); }
+.topbar nav a {
+  font-family: var(--mono);
+  font-size: 12px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  opacity: .85;
+  transition: opacity .2s;
+}
+.topbar nav a:hover { opacity: 1; }
+
+/* ============================================================
+   HERO
+   ============================================================ */
+.hero {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding-bottom: 48px;
+  position: relative;
+}
+.hero .topmeta {
+  position: absolute;
+  top: 84px; left: var(--gut); right: var(--gut);
+  display: flex; justify-content: space-between;
+  color: var(--ink-2);
+  font-family: var(--mono);
+  font-size: 12px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+.hero h1 {
+  font-weight: 800;
+  line-height: 0.84;
+  letter-spacing: -0.03em;
+  font-size: clamp(48px, 11.2vw, 165px);
+  text-transform: uppercase;
+  font-stretch: expanded;
+}
+.hero h1 .eng { color: var(--accent); }
+.hero .sub {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  gap: 40px;
+  align-items: end;
+  margin-top: clamp(28px, 4vw, 56px);
+}
+.hero .sub p {
+  font-size: clamp(15px, 1.25vw, 20px);
+  line-height: 1.45;
+  max-width: 46ch;
+  color: var(--ink-2);
+}
+.hero .cta {
+  justify-self: start; align-self: end;
+  display: inline-flex; align-items: center; gap: 18px;
+  background: var(--ink); color: var(--paper);
+  padding: 14px 16px 14px 28px;
+  border-radius: 100px;
+  font-size: 17px; font-weight: 600;
+  transition: gap .25s ease;
+}
+.hero .cta:hover { gap: 26px; }
+.hero .cta .ar {
+  width: 42px; height: 42px;
+  border-radius: 50%;
+  background: var(--accent);
+  display: grid; place-items: center;
+  flex-shrink: 0;
+}
+.hero .cta svg {
+  width: 18px; height: 18px;
+  stroke: var(--paper); fill: none;
+  stroke-width: 2;
+  stroke-linecap: round; stroke-linejoin: round;
+}
+.hero .stripe {
+  display: flex; justify-content: space-between;
+  margin-top: 38px;
+  color: var(--muted);
+  font-family: var(--mono);
+  font-size: 12px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+/* ============================================================
+   BRAND → GROWTH
+   ============================================================ */
+.b2g { padding-block: clamp(80px, 12vw, 180px); }
+.b2g .grid {
+  display: grid;
+  grid-template-columns: 0.9fr 1.4fr;
+  gap: clamp(32px, 6vw, 96px);
+  margin-top: 48px;
+}
+.b2g .sticky {
+  position: sticky;
+  top: 120px;
+  align-self: start;
+}
+.b2g .sticky h2 {
+  font-weight: 800;
+  font-stretch: expanded;
+  text-transform: uppercase;
+  line-height: 0.9;
+  letter-spacing: -0.02em;
+  font-size: clamp(40px, 5vw, 84px);
+}
+.b2g .sticky h2 em { font-style: normal; color: var(--accent); }
+.b2g .manifesto {
+  font-size: clamp(24px, 2.6vw, 44px);
+  line-height: 1.18;
+  letter-spacing: -0.01em;
+  font-weight: 500;
+  max-width: 20ch;
+}
+.b2g .body-text {
+  font-size: clamp(15px, 1.2vw, 19px);
+  line-height: 1.6;
+  color: var(--ink-2);
+  max-width: 54ch;
+  margin-top: 36px;
+}
+.pillars {
+  margin-top: clamp(56px, 8vw, 120px);
+  border-top: 1px solid var(--line);
+}
+.pillars .p {
+  display: grid;
+  grid-template-columns: 120px 1fr 1.2fr;
+  gap: 32px;
+  align-items: start;
+  padding: 36px 0;
+  border-bottom: 1px solid var(--line);
+  transition: padding-left .3s ease;
+}
+.pillars .p:hover { padding-left: 18px; }
+.pillars .p .n {
+  font-family: var(--mono);
+  font-size: 15px;
+  color: var(--accent);
+  padding-top: 8px;
+}
+.pillars .p .t {
+  font-weight: 700;
+  font-stretch: expanded;
+  text-transform: uppercase;
+  font-size: clamp(28px, 3.4vw, 56px);
+  line-height: 0.95;
+  letter-spacing: -0.01em;
+}
+.pillars .p .d {
+  font-size: clamp(15px, 1.2vw, 19px);
+  line-height: 1.5;
+  color: var(--ink-2);
+  align-self: center;
+  max-width: 34ch;
+}
+
+/* ============================================================
+   CASE STUDIES
+   ============================================================ */
+.cases {
+  padding-block: clamp(60px, 9vw, 130px);
+  background: var(--ink);
+  color: var(--paper);
+}
+.cases ::selection { background: var(--accent); color: var(--ink); }
+.cases .rule { background: rgba(244,241,233,.18); }
+.cases .sec-head .ttl { color: rgba(244,241,233,.6); }
+.cases .lead {
+  font-weight: 800;
+  font-stretch: expanded;
+  text-transform: uppercase;
+  font-size: clamp(28px, 4.5vw, 72px);
+  line-height: 0.92;
+  letter-spacing: -0.02em;
+  margin: 28px 0 56px;
+  max-width: 18ch;
+}
+.cases .lead .accent { color: var(--accent); }
+
+.caselist { counter-reset: caseidx; }
+
+.case-row {
+  border-bottom: 1px solid rgba(244,241,233,.18);
+  cursor: pointer;
+  transition: padding-left .3s ease;
+  counter-increment: caseidx;
+}
+.case-row:first-child { border-top: 1px solid rgba(244,241,233,.18); }
+.case-row:hover { padding-left: 14px; }
+.case-row:hover .case-name { color: var(--accent); }
+.case-row:hover .case-go { gap: 15px; }
+
+.case-header {
+  display: grid;
+  grid-template-columns: 0.28fr 1.9fr 1fr;
+  gap: clamp(18px, 2.6vw, 44px);
+  padding: clamp(28px, 4vw, 56px) 0;
+  align-items: center;
+}
+.case-idx {
+  font-family: var(--mono);
+  font-size: 14px;
+  color: rgba(244,241,233,.5);
+}
+.case-idx::before {
+  content: "FEAT / 0" counter(caseidx);
+  display: block;
+}
+.case-name {
+  font-weight: 800;
+  font-stretch: expanded;
+  text-transform: uppercase;
+  line-height: 0.86;
+  letter-spacing: -0.03em;
+  font-size: clamp(36px, 6.5vw, 110px);
+  transition: color .3s;
+}
+.case-meta { display: flex; flex-direction: column; gap: 10px; }
+.case-seg {
+  font-family: var(--mono);
+  font-size: 12px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+.case-excerpt {
+  font-size: clamp(14px, 1.1vw, 17px);
+  line-height: 1.5;
+  color: rgba(244,241,233,.78);
+  max-width: 34ch;
+}
+.case-go {
+  display: inline-flex; align-items: center; gap: 8px;
+  font-family: var(--mono);
+  font-size: 12px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--accent);
+  transition: gap .25s ease;
+}
+
+/* Detail panel */
+.case-detail {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height .65s cubic-bezier(.16,1,.3,1);
+}
+.case-detail.open { max-height: 1400px; }
+
+.case-detail-inner {
+  padding: clamp(32px, 5vw, 72px) 0 clamp(48px, 7vw, 96px);
+  border-top: 1px solid rgba(244,241,233,.18);
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(32px, 5vw, 72px);
+}
+.detail-section .label {
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 14px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid rgba(244,241,233,.18);
+}
+.detail-section h3 {
+  font-weight: 700;
+  text-transform: uppercase;
+  font-stretch: expanded;
+  font-size: clamp(20px, 2vw, 30px);
+  line-height: 1;
+  letter-spacing: -0.01em;
+  margin-bottom: 16px;
+}
+.detail-section p {
+  font-size: clamp(15px, 1.15vw, 18px);
+  line-height: 1.65;
+  color: rgba(244,241,233,.78);
+}
+.detail-results { grid-column: 1 / -1; }
+.result-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: clamp(12px, 1.5vw, 24px);
+  margin-top: 16px;
+}
+.result-item {
+  padding: 24px 20px;
+  border: 1px solid rgba(244,241,233,.18);
+}
+.result-item .r-val {
+  font-weight: 800;
+  font-stretch: expanded;
+  font-size: clamp(22px, 2.4vw, 40px);
+  color: var(--accent);
+  letter-spacing: -0.02em;
+  line-height: 1;
+  text-transform: uppercase;
+}
+.result-item .r-label {
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: rgba(244,241,233,.55);
+  margin-top: 10px;
+  line-height: 1.5;
+}
+
+/* Roster */
+.roster { padding-top: clamp(48px, 7vw, 96px); }
+.roster .chips {
+  display: flex; flex-wrap: wrap; gap: 10px;
+  margin-top: 24px;
+}
+.roster .chips span {
+  font-family: var(--mono);
+  font-size: 12px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: rgba(244,241,233,.7);
+  border: 1px solid rgba(244,241,233,.25);
+  border-radius: 100px;
+  padding: 8px 16px;
+  transition: background .2s, color .2s, border-color .2s;
+}
+.roster .chips span:hover {
+  background: var(--paper);
+  color: var(--ink);
+  border-color: var(--paper);
+}
+
+/* ============================================================
+   IN THEIR WORDS
+   ============================================================ */
+.words { padding-block: clamp(80px, 12vw, 180px); }
+
+.words-group-label {
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--muted);
+  padding-top: clamp(24px, 3vw, 48px);
+  padding-bottom: 0;
+}
+
+.words .q {
+  display: grid;
+  grid-template-columns: 100px 1fr;
+  gap: clamp(24px, 4vw, 64px);
+  padding: clamp(32px, 5vw, 64px) 0;
+  border-bottom: 1px solid var(--line);
+}
+.words .q.first-in-group { border-top: 1px solid var(--line); }
+
+.words .q .mark {
+  font-family: var(--sans);
+  font-weight: 900;
+  font-size: 110px;
+  line-height: 0.72;
+  color: var(--accent);
+  user-select: none;
+}
+.words .q .bq {
+  font-weight: 500;
+  font-size: clamp(17px, 2vw, 32px);
+  line-height: 1.22;
+  letter-spacing: -0.01em;
+  margin: 0;
+}
+.words .q .bq .hl { color: var(--accent); }
+
+.q-extra {
+  display: none;
+  margin-top: 14px;
+  font-size: clamp(14px, 1.1vw, 17px);
+  line-height: 1.65;
+  color: var(--ink-2);
+}
+.q-extra.show { display: block; }
+
+.q-toggle {
+  background: none; border: none; cursor: pointer;
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--accent);
+  padding: 10px 0 0;
+  display: inline-flex; align-items: center; gap: 6px;
+  transition: opacity .2s;
+}
+.q-toggle:hover { opacity: .7; }
+
+.words .q .by {
+  margin-top: 20px;
+  display: flex; flex-direction: column; gap: 4px;
+}
+.words .q .by .nm { font-weight: 700; font-size: 17px; }
+.words .q .by .rl {
+  font-family: var(--mono);
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+/* ============================================================
+   CONTACT
+   ============================================================ */
+.contact { padding-block: clamp(60px, 9vw, 120px) clamp(36px, 5vw, 64px); }
+.contact h2 {
+  font-weight: 900;
+  font-stretch: expanded;
+  text-transform: uppercase;
+  font-size: clamp(72px, 18vw, 320px);
+  line-height: 0.82;
+  letter-spacing: -0.04em;
+}
+.contact h2 .dot { color: var(--accent); }
+.contact .info {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 32px;
+  margin-top: clamp(40px, 6vw, 80px);
+  max-width: 1100px;
+}
+.contact .info .k {
+  font-family: var(--mono);
+  font-size: 12px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 10px;
+}
+.contact .info .v {
+  font-size: clamp(16px, 1.4vw, 24px);
+  font-weight: 500;
+}
+.contact .info .v a:hover { color: var(--accent); }
+.contact .foot {
+  display: flex; justify-content: space-between;
+  margin-top: clamp(48px, 7vw, 90px);
+  color: var(--muted);
+  padding-top: 24px;
+  border-top: 1px solid var(--line);
+  font-family: var(--mono);
+  font-size: 12px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+/* ============================================================
+   RESPONSIVE
+   ============================================================ */
+@media (max-width: 860px) {
+  .hero .sub { grid-template-columns: 1fr; }
+  .b2g .grid { grid-template-columns: 1fr; }
+  .b2g .sticky { position: static; }
+  .pillars .p { grid-template-columns: 60px 1fr; }
+  .pillars .p .d { grid-column: 2; }
+  .case-header { grid-template-columns: 1fr; gap: 10px; }
+  .case-idx { display: none; }
+  .case-detail-inner { grid-template-columns: 1fr; }
+  .detail-results { grid-column: 1; }
+  .result-grid { grid-template-columns: 1fr 1fr; }
+  .words .q { grid-template-columns: 1fr; }
+  .words .q .mark { display: none; }
+  .contact .info { grid-template-columns: 1fr; }
+  .topbar nav { display: none; }
+}
+@media (max-width: 560px) {
+  .result-grid { grid-template-columns: 1fr; }
+  .contact .foot { flex-direction: column; gap: 8px; }
+}
+
+</style>
+</head>
+<body>
+
+<!-- ============================================================
+     TOPBAR
+     ============================================================ -->
+<header class="topbar">
+  <a href="#top" class="brand">MC Crowell</a>
+  <nav>
+    <a href="#work">Work</a>
+    <a href="#words">Words</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</header>
+
+<!-- ============================================================
+     HERO
+     ============================================================ -->
+<section class="hero wrap" id="top">
+  <div class="topmeta">
+    <span>MC — 01</span>
+    <span>Portland, OR · Est. 1999</span>
+  </div>
+
+  <h1>Creativity<br>is the<br><span class="eng">growth engine.</span></h1>
+
+  <div class="sub">
+    <p>Mike Crowell — a brand builder for 25+ years. From Nike and Oakley to Microsoft and a roster of challenger brands. Work that lives where consumer obsession, strategic clarity, and creative bravery meet.</p>
+    <a class="cta" href="#contact">
+      Let's talk
+      <span class="ar">
+        <svg viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+      </span>
+    </a>
+  </div>
+
+  <div class="stripe">
+    <span>Brand → Growth</span>
+    <span>Scroll ↓</span>
+    <span>© MMXXVI</span>
+  </div>
+</section>
+
+<!-- ============================================================
+     BRAND → GROWTH
+     ============================================================ -->
+<section class="b2g wrap" id="b2g">
+  <div class="rule"></div>
+  <div class="sec-head">
+    <span class="tag">( 01 )</span>
+    <span class="ttl">Brand → Growth</span>
+  </div>
+
+  <div class="grid">
+    <div class="sticky rv">
+      <h2>A brand<br>builder,<br><em>not</em> a<br>vendor.</h2>
+    </div>
+    <div>
+      <p class="manifesto rv">I build brands that earn their own place in the market — and grow from it.</p>
+      <p class="body-text rv">For over twenty-five years I've united teams around a singular ambition: moving like a speedboat with the power of a global brand behind it. Great brands don't happen by accident. They're built through clear positioning, cohesive expression, brave creative choices, and relentless energy behind all of it.</p>
+    </div>
+  </div>
+
+  <div class="pillars">
+    <div class="p rv">
+      <span class="n">01</span>
+      <h3 class="t">Creativity</h3>
+      <p class="d">Bold ideas, held to commercial discipline. Imagination that pays its way.</p>
+    </div>
+    <div class="p rv">
+      <span class="n">02</span>
+      <h3 class="t">Strategy</h3>
+      <p class="d">Sharp positioning carried through with executional rigor, end to end.</p>
+    </div>
+    <div class="p rv">
+      <span class="n">03</span>
+      <h3 class="t">Planning</h3>
+      <p class="d">Entrepreneurial urgency — the speedboat's speed, the carrier's power.</p>
+    </div>
+    <div class="p rv">
+      <span class="n">04</span>
+      <h3 class="t">Standards</h3>
+      <p class="d">An exacting bar for the work, fueled by genuinely high energy.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     SELECTED WORK
+     ============================================================ -->
+<section class="cases" id="work">
+  <div class="wrap">
+    <div class="rule"></div>
+    <div class="sec-head">
+      <span class="tag">( 02 )</span>
+      <span class="ttl">Selected Work</span>
+    </div>
+    <h3 class="lead rv">Brands built with conviction. <span class="accent">Nobody remembers vanilla.</span></h3>
+
+    <div class="caselist">
+
+      <!-- PUBLIC REC -->
+      <div class="case-row" onclick="toggleCase(this)">
+        <div class="case-header">
+          <div class="case-idx"></div>
+          <div class="case-name">Public Rec</div>
+          <div class="case-meta">
+            <span class="case-seg">DTC Apparel · Outdoor Lifestyle</span>
+            <p class="case-excerpt">Brand and growth strategy for a challenger redefining the modern wardrobe.</p>
+            <span class="case-go">View case study →</span>
+          </div>
+        </div>
+        <div class="case-detail">
+          <div class="case-detail-inner">
+            <div class="detail-section">
+              <div class="label">The Challenge</div>
+              <h3>Conviction without clarity</h3>
+              <p>Public Rec had real product and a loyal early following — but fuzzy market positioning that limited growth. Marketing was measured by reach, not revenue. The brand's story hadn't caught up to its ambition.</p>
+            </div>
+            <div class="detail-section">
+              <div class="label">What I Built</div>
+              <h3>A brand tied to the P&amp;L</h3>
+              <p>End-to-end brand and product strategy grounded in consumer insight. Repositioned Public Rec around a singular tension: the brand for people who refuse to choose between performance and everyday life. Built a marketing accountability framework tied directly to contribution margins — not vanity metrics.</p>
+            </div>
+            <div class="detail-results">
+              <div class="label">Results</div>
+              <div class="result-grid">
+                <div class="result-item">
+                  <div class="r-val">Brand</div>
+                  <div class="r-label">Clarity that drove purchase conviction across channels</div>
+                </div>
+                <div class="result-item">
+                  <div class="r-val">P&amp;L</div>
+                  <div class="r-label">Marketing held accountable to contribution margins</div>
+                </div>
+                <div class="result-item">
+                  <div class="r-val">Growth</div>
+                  <div class="r-label">Strategic engine aligned to company goals</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- COOP SLEEP GOODS -->
+      <div class="case-row" onclick="toggleCase(this)">
+        <div class="case-header">
+          <div class="case-idx"></div>
+          <div class="case-name">Coop Sleep Goods</div>
+          <div class="case-meta">
+            <span class="case-seg">DTC Consumer Goods · Sleep Category</span>
+            <p class="case-excerpt">Built a category-defining brand through a rebrand, an acquisition, and exceptional growth.</p>
+            <span class="case-go">View case study →</span>
+          </div>
+        </div>
+        <div class="case-detail">
+          <div class="case-detail-inner">
+            <div class="detail-section">
+              <div class="label">The Challenge</div>
+              <h3>Amazon ceiling, category ambition</h3>
+              <p>Coop had a loyal niche and an Amazon-native foundation — and a major growth ceiling. Then came an acquisition that doubled the complexity overnight. Two brands. Two identities. One team to unite them and one story to tell.</p>
+            </div>
+            <div class="detail-section">
+              <div class="label">What I Built</div>
+              <h3>A marketing engine from scratch</h3>
+              <p>Led a full rebrand. Integrated the acquired brand with consistency across every touchpoint. Built a high-performing team from zero. Drove product innovation that opened new retail channels. Moved Coop from a well-kept Amazon secret to a category-defining leader with a clear voice and a defensible market position.</p>
+            </div>
+            <div class="detail-results">
+              <div class="label">Results</div>
+              <div class="result-grid">
+                <div class="result-item">
+                  <div class="r-val">Category</div>
+                  <div class="r-label">Dominant premium sleep brand outside traditional retail</div>
+                </div>
+                <div class="result-item">
+                  <div class="r-val">Growth</div>
+                  <div class="r-label">Exceptional profitable growth through the transition</div>
+                </div>
+                <div class="result-item">
+                  <div class="r-val">Team</div>
+                  <div class="r-label">High-performing marketing org built from the ground up</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- OAKLEY -->
+      <div class="case-row" onclick="toggleCase(this)">
+        <div class="case-header">
+          <div class="case-idx"></div>
+          <div class="case-name">Oakley</div>
+          <div class="case-meta">
+            <span class="case-seg">Global Sports · Lifestyle Apparel</span>
+            <p class="case-excerpt">A full brand reinvention — and a GTM process that rewired how the organization went to market.</p>
+            <span class="case-go">View case study →</span>
+          </div>
+        </div>
+        <div class="case-detail">
+          <div class="case-detail-inner">
+            <div class="detail-section">
+              <div class="label">The Challenge</div>
+              <h3>Heritage without a narrative</h3>
+              <p>Oakley had the product heritage, the athlete roster, and the cultural credibility. What it lacked was a brand narrative to match — one that could reinvent its cultural position without losing what made it iconic.</p>
+            </div>
+            <div class="detail-section">
+              <div class="label">What I Built</div>
+              <h3>Reinvention, not renovation</h3>
+              <p>Led a full brand reinvention fueled by deep consumer and cultural insight. Co-authored a comprehensive go-to-market process that wired brand strategy directly to sales execution and corporate direction. Built campaigns that moved culture, not just units.</p>
+            </div>
+            <div class="detail-results">
+              <div class="label">Results</div>
+              <div class="result-grid">
+                <div class="result-item">
+                  <div class="r-val">Brand</div>
+                  <div class="r-label">Reclaimed position as most creative brand in sport optics</div>
+                </div>
+                <div class="result-item">
+                  <div class="r-val">GTM</div>
+                  <div class="r-label">Framework became the organizational standard for brand-led growth</div>
+                </div>
+                <div class="result-item">
+                  <div class="r-val">Culture</div>
+                  <div class="r-label">Creative that moved beyond product into cultural relevance</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- MICROSOFT -->
+      <div class="case-row" onclick="toggleCase(this)">
+        <div class="case-header">
+          <div class="case-idx"></div>
+          <div class="case-name">Microsoft</div>
+          <div class="case-meta">
+            <span class="case-seg">Technology · Consumer &amp; Enterprise</span>
+            <p class="case-excerpt">Brand strategy that operated entrepreneurially inside one of the world's most complex organizations.</p>
+            <span class="case-go">View case study →</span>
+          </div>
+        </div>
+        <div class="case-detail">
+          <div class="case-detail-inner">
+            <div class="detail-section">
+              <div class="label">The Challenge</div>
+              <h3>Scale without speed</h3>
+              <p>Microsoft's marketing operation was built for global scale — not entrepreneurial speed. Breaking through internally required the same skills as breaking through externally: strategic rigor, a compelling narrative, and the ability to move a complex organization toward a unified creative vision.</p>
+            </div>
+            <div class="detail-section">
+              <div class="label">What I Built</div>
+              <h3>Consumer-first brand architecture</h3>
+              <p>Developed brand strategy frameworks and campaign architecture for consumer-facing initiatives. Translated complex product positioning into stories that resonated with mainstream audiences. Operated as a strategic partner to internal teams — bringing an entrepreneurial lens to enterprise challenges.</p>
+            </div>
+            <div class="detail-results">
+              <div class="label">Results</div>
+              <div class="result-grid">
+                <div class="result-item">
+                  <div class="r-val">Strategy</div>
+                  <div class="r-label">Frameworks adopted across consumer product lines</div>
+                </div>
+                <div class="result-item">
+                  <div class="r-val">Narrative</div>
+                  <div class="r-label">Complex products made accessible to mainstream audiences</div>
+                </div>
+                <div class="result-item">
+                  <div class="r-val">Model</div>
+                  <div class="r-label">Entrepreneurial brand operating model inside a global enterprise</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- NIKE -->
+      <div class="case-row" onclick="toggleCase(this)">
+        <div class="case-header">
+          <div class="case-idx"></div>
+          <div class="case-name">Nike</div>
+          <div class="case-meta">
+            <span class="case-seg">Global Sports · Basketball</span>
+            <p class="case-excerpt">Strategic partnership at Nike Basketball — where rigor met narrative clarity at global scale.</p>
+            <span class="case-go">View case study →</span>
+          </div>
+        </div>
+        <div class="case-detail">
+          <div class="case-detail-inner">
+            <div class="detail-section">
+              <div class="label">The Challenge</div>
+              <h3>Staying ahead of the culture</h3>
+              <p>Nike Basketball needed to evolve its brand narrative to stay culturally relevant across an increasingly fragmented media landscape — without losing the gravitational pull of the Swoosh. Strategy had to scale from global campaigns down to local execution without losing its edge.</p>
+            </div>
+            <div class="detail-section">
+              <div class="label">What I Built</div>
+              <h3>Strategy that sells through</h3>
+              <p>Co-led strategy creation for Nike Basketball brand initiatives. Developed narrative frameworks designed to travel through a complex global organization and land with consistency at every level. Brought the same creative rigor to storytelling as to media planning — and the same urgency a challenger brand demands.</p>
+            </div>
+            <div class="detail-results">
+              <div class="label">Results</div>
+              <div class="result-grid">
+                <div class="result-item">
+                  <div class="r-val">Global</div>
+                  <div class="r-label">Brand work executed at scale across global markets</div>
+                </div>
+                <div class="result-item">
+                  <div class="r-val">Strategy</div>
+                  <div class="r-label">Narrative frameworks that held from brief through execution</div>
+                </div>
+                <div class="result-item">
+                  <div class="r-val">Culture</div>
+                  <div class="r-label">Creative that earned a place in basketball culture</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- /caselist -->
+
+    <div class="roster rv">
+      <div class="mono" style="color:var(--accent);">( Selected client roster )</div>
+      <div class="chips">
+        <span>Nike</span>
+        <span>Oakley</span>
+        <span>Microsoft</span>
+        <span>Public Rec</span>
+        <span>Coop Sleep Goods</span>
+        <span>JBL × UA</span>
+        <span>Fender</span>
+        <span>Louisville Slugger</span>
+        <span>Lazarus Naturals</span>
+        <span>VF Corp</span>
+        <span>Black Butte Ranch</span>
+        <span>Travel Central Oregon</span>
+        <span>Harbor of Hope</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ============================================================
+     IN THEIR WORDS
+     ============================================================ -->
+<section class="words wrap" id="words">
+  <div class="rule"></div>
+  <div class="sec-head">
+    <span class="tag">( 03 )</span>
+    <span class="ttl">In Their Words</span>
+  </div>
+
+  <!-- ── FROM THOSE I WORKED FOR ── -->
+  <p class="words-group-label">From Those I Worked For</p>
+
+  <!-- Zach Goldstein -->
+  <div class="q rv first-in-group">
+    <div class="mark">&ldquo;</div>
+    <div>
+      <p class="bq">Mike is the rare CMO who operates at the intersection of <span class="hl">brand and business.</span> He helped shape our brand and product strategy while holding marketing accountable to contribution margins — not just awareness metrics. Exactly what a growth-stage business needs.</p>
+      <div class="by">
+        <span class="nm">Zach Goldstein</span>
+        <span class="rl">Founder / CEO · Public Rec</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Jin Chon -->
+  <div class="q rv">
+    <div class="mark">&ldquo;</div>
+    <div>
+      <p class="bq">He brought both <span class="hl">visionary thinking and real strategic discipline.</span> He led us through a rebrand, an acquisition, and the merging of two brands — and was relentless in ensuring consistency across every touchpoint. Mike is passionate, joyful to work with, and will be a tremendous asset to any organization lucky enough to have him.</p>
+      <div class="by">
+        <span class="nm">Jin Chon</span>
+        <span class="rl">Co-Founder · Coop Sleep Goods</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Kevin Chon -->
+  <div class="q rv">
+    <div class="mark">&ldquo;</div>
+    <div>
+      <p class="bq">What sets Mike apart isn't just his exceptional range across marketing, finance, and operations — it's that he <span class="hl">genuinely cares.</span> The culture he builds — the relationships, the mentorship, the investment in people — creates lasting impact. He gives everything he has, and any team would be better for having him.</p>
+      <div class="by">
+        <span class="nm">Kevin Chon</span>
+        <span class="rl">Co-Founder · Coop Sleep Goods</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Steve Holley (long) -->
+  <div class="q rv">
+    <div class="mark">&ldquo;</div>
+    <div>
+      <p class="bq">Mike is simply <span class="hl">one of the best brand and marketing executives I've encountered.</span> At Oakley, his creativity was a driving force behind a full brand reinvention. At Coop, he built a marketing engine from the ground up and elevated the brand from Amazon-native to category-defining — all while delivering exceptional profitable growth.</p>
+      <p class="q-extra">I've had the privilege of working with Mike at two different points in my career — first at Oakley, and later when I brought him in as CMO at Coop Sleep Goods. Both experiences confirmed what I already knew. At Oakley, what sets him apart is his ability to mine deep consumer insights and transform them into creative that is both disruptive and genuinely moving. He was also a true strategic partner — we co-authored a comprehensive go-to-market process that aligned brand strategy with sales execution and corporate direction in a way that actually worked. That rare combination of brand craft and business acumen is exactly why I hired him at Coop. He didn't disappoint. If you have the opportunity to work with Mike, take it. He's the real thing.</p>
+      <button class="q-toggle" onclick="toggleQuote(event,this)">Read more +</button>
+      <div class="by">
+        <span class="nm">Steve Holley</span>
+        <span class="rl">Director of Corporate Strategy, Oakley · CEO, Coop Sleep Goods</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Evan Jones (long) -->
+  <div class="q rv">
+    <div class="mark">&ldquo;</div>
+    <div>
+      <p class="bq">During my time leading the Basketball brand at Nike, Mike was a <span class="hl">true strategic partner.</span> That combination of strategic rigor and narrative clarity is rare — and it's exactly why I brought him in when Fender was launching an entirely new consumer electronics line.</p>
+      <p class="q-extra">He helped drive strategy creation and was equally skilled at selling it through a complex organization — always willing to put in the work, and always able to tell the story with power and impact. The challenge at Fender was real — breaking into a crowded marketplace while staying true to what makes Fender authentic. Mike's curious mind and ability to mine the right insights were invaluable. He helped us identify and clarify the wedge point that positioned Fender distinctly and credibly, and the launch was a genuine success. Mike operates with the same energy and commitment whether he's inside a global behemoth or helping a legacy brand find its footing in a new category. That versatility, combined with his creative and strategic horsepower, makes him an exceptional partner.</p>
+      <button class="q-toggle" onclick="toggleQuote(event,this)">Read more +</button>
+      <div class="by">
+        <span class="nm">Evan Jones</span>
+        <span class="rl">CMO, Fender · Brand Director Nike (Basketball)</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── FROM THOSE I LED ── -->
+  <p class="words-group-label">From Those I Led</p>
+
+  <!-- Mollie Brennan -->
+  <div class="q rv first-in-group">
+    <div class="mark">&ldquo;</div>
+    <div>
+      <p class="bq">He challenged our team, made us better, and had a real gift for <span class="hl">unlocking potential</span> — all while keeping the culture fun and energized. He's the kind of leader you don't forget.</p>
+      <div class="by">
+        <span class="nm">Mollie Brennan</span>
+        <span class="rl">Chief of Staff · Public Rec</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Megan Keivens (long) -->
+  <div class="q rv">
+    <div class="mark">&ldquo;</div>
+    <div>
+      <p class="bq">Mike's strategic creativity is genuinely rare. He consistently brought fresh perspectives that elevated the work and pushed the team to think differently. But what made him truly exceptional was his leadership — he built a cohesive, motivated team where every member felt <span class="hl">valued and empowered.</span></p>
+      <p class="q-extra">I worked directly under Mike during his tenure as CMO at Coop, and I can say without hesitation — if you have the opportunity to work with him, take it. Whether brainstorming a new campaign or tackling a complex challenge, he consistently brought fresh perspectives that elevated the work and pushed our team to think differently. That thinking set us apart in a crowded category. The environment he created made showing up every day something to look forward to. He's not just a CMO — he's a builder of people, a strategic visionary, and an asset to any organization fortunate enough to have him.</p>
+      <button class="q-toggle" onclick="toggleQuote(event,this)">Read more +</button>
+      <div class="by">
+        <span class="nm">Megan Keivens</span>
+        <span class="rl">Director of Lifecycle &amp; Retention Marketing · Coop Sleep Goods</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Teresa McCarthy -->
+  <div class="q rv">
+    <div class="mark">&ldquo;</div>
+    <div>
+      <p class="bq">Working with Mike at Oakley was a masterclass in <span class="hl">collaborative leadership.</span> He built a dynamic team that operated with real cohesion — bringing initiatives from concept to market with precision. His understanding of marketing at a global scale, combined with his ability to simply get things done, made him an exceptional leader to work alongside.</p>
+      <div class="by">
+        <span class="nm">Teresa McCarthy</span>
+        <span class="rl">Marketing Operations Manager · Oakley</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Hilary Lewinson -->
+  <div class="q rv">
+    <div class="mark">&ldquo;</div>
+    <div>
+      <p class="bq">Mike is the kind of leader who makes a team feel like a family. He's a mentor, a strategist, and a genuine teacher — someone who knows how to <span class="hl">inspire people and bring out their best.</span> I feel fortunate to have worked with him and would welcome the opportunity again.</p>
+      <div class="by">
+        <span class="nm">Hilary Lewinson</span>
+        <span class="rl">Director of Product &amp; Marketing · Oakley</span>
+      </div>
+    </div>
+  </div>
+
+</section>
+
+<!-- ============================================================
+     CONTACT
+     ============================================================ -->
+<section class="contact wrap" id="contact">
+  <div class="rule"></div>
+  <div class="mono" style="margin-top:20px;color:var(--accent);">( 04 ) — Let's build something that separates you</div>
+  <h2>Let's<br>talk<span class="dot">.</span></h2>
+  <div class="info">
+    <div>
+      <div class="k">Email</div>
+      <div class="v"><a href="mailto:crowflieslow@gmail.com">crowflieslow@gmail.com</a></div>
+    </div>
+    <div>
+      <div class="k">Phone</div>
+      <div class="v"><a href="tel:5037813981">(503) 781-3981</a></div>
+    </div>
+    <div>
+      <div class="k">For</div>
+      <div class="v">Brand-building engagements. Not optimization work.</div>
+    </div>
+  </div>
+  <div class="foot">
+    <span>© Mike Crowell · MMXXVI</span>
+    <span>Portland · Worldwide</span>
+  </div>
+</section>
+
+<!-- ============================================================
+     JAVASCRIPT
+     ============================================================ -->
+<script>
+  // Scroll reveal
+  const revealObs = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('in');
+        revealObs.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.08 });
+  document.querySelectorAll('.rv').forEach(el => revealObs.observe(el));
+
+  // Case study expand / collapse
+  function toggleCase(row) {
+    const detail = row.querySelector('.case-detail');
+    const go = row.querySelector('.case-go');
+    const isOpen = detail.classList.contains('open');
+
+    // Close all open panels
+    document.querySelectorAll('.case-detail.open').forEach(d => {
+      d.classList.remove('open');
+      d.closest('.case-row').querySelector('.case-go').textContent = 'View case study →';
+    });
+
+    // Open if it was closed
+    if (!isOpen) {
+      detail.classList.add('open');
+      go.textContent = 'Close ↑';
+    }
+  }
+
+  // Quote expand / collapse
+  function toggleQuote(e, btn) {
+    e.stopPropagation();
+    const extra = btn.previousElementSibling;
+    const isShowing = extra.classList.contains('show');
+    extra.classList.toggle('show');
+    btn.textContent = isShowing ? 'Read more +' : 'Read less −';
+  }
+</script>
+
+</body>
+</html>
